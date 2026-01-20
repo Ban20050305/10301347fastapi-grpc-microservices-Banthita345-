@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package user;
+
+service UserService {
+  rpc GetUser (UserRequest) returns (UserResponse);
+  rpc GetCat (CatRequest) returns (CatResponse);
+}
+
+message UserRequest {
+  int32 user_id = 1;
+}
+
+message UserResponse {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+  bool is_active = 4;
+}
+
+message CatRequest {
+  int32 cat_id = 1;
+}
+
+message CatResponse {
+  int32 id = 1;
+  string name = 2;
+  string origin = 3;
+  string temperament = 4;
+}

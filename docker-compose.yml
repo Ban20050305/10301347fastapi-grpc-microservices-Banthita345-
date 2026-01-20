@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  service_a:
+    build: ./service_a
+    ports:
+      - "50051:50051"
+    networks:
+      - microservices-net
+
+  service_b:
+    build: ./service_b
+    ports:
+      - "8001:8000"
+    depends_on:
+      - service_a
+    networks:
+      - microservices-net
+
+  service_c:
+    build: ./service_c
+    ports:
+      - "8002:8000"
+    depends_on:
+      - service_b
+    networks:
+      - microservices-net
+
+networks:
+  microservices-net:
+    driver: bridge
